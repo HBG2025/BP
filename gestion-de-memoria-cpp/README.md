@@ -2,7 +2,7 @@
 
 Tutorial práctico para estudiantes de programación. Este recorrido continúa el estudio previo de **punteros y referencias**. Se trabajan los conceptos de ámbito, tiempo de vida, duración de almacenamiento, reserva y liberación de memoria dinámica, errores frecuentes y una alternativa moderna para administrar recursos.
 
-**Metodología:** cada ejemplo es un programa C++ independiente con su propio `main()`. Lee los comentarios, compila el archivo, observa la ejecución y prepara las respuestas a las preguntas de comprensión. La revisión se realizará en la fecha indicada por el docente.
+**Metodología:** cada ejemplo es un programa C++ independiente con su propio `main()`. Lee los comentarios, compila el archivo y observa la ejecución. **Al finalizar cada ejemplo hay una única pregunta de comprensión, para un total de 10 preguntas obligatorias en el tutorial.** Los experimentos son apoyo para comprender y responder esas preguntas. La revisión se realizará en la fecha indicada por el docente.
 
 ## Requisitos
 
@@ -135,12 +135,9 @@ El error al descomentar `cout` demuestra una regla de ámbito. Por las reglas de
 
 **Prueba de compilación acordada:** ejecuta el programa, descomenta la instrucción final que consulta `numero` y vuelve a compilar. Observa y explica el diagnóstico del compilador.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿En qué instrucción comienza el tiempo de vida de `numero` y en qué punto termina?
-2. ¿Por qué podemos imprimir `&numero` dentro del bloque, pero no fuera?
-3. ¿Qué error aparece al descomentar el último `cout` y volver a compilar? Explica la causa.
-4. ¿Es correcto afirmar que el programa borra los bytes de RAM al cerrar las llaves? Justifica.
+Después de ejecutar el programa, descomenta la instrucción que intenta imprimir `numero` fuera del bloque `{ }` y vuelve a compilar. ¿Por qué aparece el error del compilador?
 
 ---
 
@@ -241,12 +238,9 @@ contadorEstatico = 3
 
 **Prueba de comparación acordada:** ejecuta las tres llamadas; elimina únicamente `static`, recompila y compara las salidas. Explica por qué cambian.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Por qué `contadorLocal` comienza en cero en cada llamada?
-2. ¿Por qué `contadorEstatico` muestra los valores iniciales `0`, `1` y `2`?
-3. ¿Podríamos escribir `cout << contadorEstatico;` directamente en `main()`? ¿Por qué?
-4. ¿Qué cambia al eliminar únicamente la palabra `static`?
+Ejecuta el programa con y sin la palabra `static` en la declaración de `contadorEstatico`. ¿Por qué cambian los valores observados entre llamadas a la función?
 
 ---
 
@@ -367,12 +361,9 @@ El puntero p ahora es nullptr.
 
 **Prueba de observación:** identifica los momentos de reserva, modificación y liberación. No intentes desreferenciar el puntero después de `delete`.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Cuál es la diferencia entre `p` y el entero reservado mediante `new`?
-2. ¿Por qué `*p` sigue siendo válido después del bloque anidado?
-3. ¿Qué hace exactamente `delete p`? ¿Qué hace `p = nullptr`?
-4. ¿Por qué no debemos consultar `*p` después de ejecutar `delete p`?
+¿Por qué el entero creado mediante `new` sigue existiendo fuera del bloque anidado y qué función cumplen `delete p;` y `p = nullptr;` al finalizar?
 
 ---
 
@@ -512,12 +503,9 @@ Devolver **el valor del puntero** es válido en este caso; devolver `&numeroLoca
 
 **Prueba de razonamiento:** describe, en el orden del programa, qué ocurre con `numeroLocal`, `punteroLocal`, el entero dinámico y `punteroMain`.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Qué representa `&punteroLocal` y qué representa `punteroLocal` sin `&`?
-2. ¿Qué objetos dejan de existir al finalizar `crearEntero()`?
-3. ¿Por qué el valor `25` puede seguir consultándose desde `main()`?
-4. ¿Qué error conceptual habría al devolver `&numeroLocal` en vez de `punteroLocal`?
+Al terminar `crearEntero()`, ¿por qué `punteroMain` puede seguir utilizando el entero reservado, aunque las variables locales de esa función hayan dejado de existir?
 
 ---
 
@@ -645,12 +633,9 @@ Un arreglo reservado con `new[]` se libera con **`delete[]`**, no con `delete`. 
 
 **Prueba de comparación:** ejecuta el programa con `cantidad = 3` y luego con `cantidad = 7`. Compara cuántos elementos se reservan y se muestran.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Por qué el programa puede cambiar la cantidad de elementos sin recompilarse?
-2. ¿Qué significan las llaves `{}` en `new int[cantidad]{}`?
-3. ¿Por qué `datos[i]` y `*(datos + i)` consultan el mismo elemento?
-4. ¿Cuál es la diferencia entre `delete[] datos;` y `datos = nullptr;`?
+¿Cómo permite `new int[cantidad]{}` crear un arreglo cuyo tamaño se decide al ejecutar el programa y por qué ese arreglo debe liberarse con `delete[]`?
 
 ---
 
@@ -748,12 +733,9 @@ Una segunda llamada de `liberarArreglo` detecta el puntero nulo y no intenta lib
 
 **Prueba sugerida:** compara el significado de `void liberarArreglo(int*& datos)` con el de un parámetro `int* datos` pasado por valor. Razona qué puntero se modifica al asignar `nullptr`.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Qué significa el tipo `int*&` y cómo se diferencia de `int*`?
-2. ¿Por qué `valores` es `nullptr` en `main()` después de llamar a `liberarArreglo`?
-3. ¿Qué riesgo existiría si se ejecutara `delete[]` dos veces sobre la misma dirección no nula?
-4. ¿Por qué la segunda llamada a `liberarArreglo` no libera memoria otra vez?
+¿Por qué el parámetro `int*& datos` permite que la función `liberarArreglo()` deje el puntero `valores` de `main()` en `nullptr`?
 
 ---
 
@@ -844,12 +826,9 @@ Una fuga aparece cuando se pierde la posibilidad de liberar una reserva todavía
 
 **Prueba de lectura:** dibuja o describe los dos recorridos de ejecución (`salirAntes = true` y `false`) e identifica qué liberación corresponde a cada uno. No es necesario provocar una fuga.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿En qué instrucción se reserva el entero dinámico?
-2. ¿Cuántos caminos distintos pueden terminar la función `procesar()`?
-3. ¿Qué sucedería si elimináramos `delete dato;` del camino con `return` anticipado?
-4. ¿Por qué `dato = nullptr;` no sustituye a `delete dato;`?
+En `procesar()`, ¿qué ocurriría si se eliminara `delete dato;` antes del `return` anticipado y por qué se produciría ese problema?
 
 ---
 
@@ -934,12 +913,9 @@ Dentro del bloque, `p = &numero` hace que `p` apunte a un objeto válido. Al sal
 
 **Prueba de comprensión:** señala la instrucción que haría inseguro el acceso fuera del bloque. No intentes ejecutar una desreferenciación inválida.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿En qué momento `p` apunta a una variable viva?
-2. ¿Por qué `*p` puede consultarse dentro del bloque, pero no después de cerrarlo?
-3. ¿En qué consiste un puntero colgante?
-4. ¿Qué consigue `p = nullptr` al terminar el bloque?
+¿Por qué el puntero `p` deja de ser válido para acceder a `numero` después de salir del bloque, aunque anteriormente apuntara correctamente a esa variable?
 
 ---
 
@@ -1030,12 +1006,9 @@ El código evita completamente desreferenciar punteros inválidos; se limita a e
 
 **Prueba de razonamiento:** identifica qué variable conserva una dirección colgante después de `delete original;`. Explica por qué no deben ejecutarse ni `*copia` ni `delete copia` sobre ese objeto ya liberado.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Cuántos enteros se reservan con `new` aunque existan dos punteros?
-2. ¿Por qué `*original` y `*copia` muestran inicialmente el mismo valor?
-3. ¿Qué sucede con el objeto al ejecutar `delete original;`?
-4. ¿Por qué `original = nullptr;` no garantiza que `copia` sea `nullptr`?
+Después de ejecutar `delete original;`, ¿por qué el puntero `copia` tampoco puede utilizarse para acceder al entero y por qué `original = nullptr;` no modifica automáticamente `copia`?
 
 ---
 
@@ -1120,12 +1093,9 @@ La idea se relaciona con **RAII**: la propiedad del recurso queda ligada al tiem
 
 **Prueba de síntesis:** compara el momento de liberación de este ejemplo con los ejemplos 3 y 7. Explica cuándo conviene que un recurso tenga un propietario que lo libere automáticamente.
 
-### Preguntas de comprensión
+### Pregunta de comprensión
 
-1. ¿Qué función cumple `make_unique<int>(25)`?
-2. ¿Por qué podemos escribir `*numero = 50;` aunque `numero` no sea un `int*` convencional?
-3. ¿En qué momento se libera el entero si no escribimos `delete`?
-4. ¿Qué ventaja ofrece `unique_ptr` frente a un puntero crudo cuando la función sale antes de lo previsto?
+¿En qué momento se libera la memoria del entero administrado por `unique_ptr` y qué ventaja ofrece frente a llamar manualmente a `delete`?
 
 ---
 
@@ -1134,14 +1104,6 @@ La idea se relaciona con **RAII**: la propiedad del recurso queda ligada al tiem
 Los primeros ejemplos permiten distinguir **ámbito**, **tiempo de vida** y **duración de almacenamiento**. Los siguientes muestran cómo reservar y liberar memoria, por qué surgen fugas y punteros colgantes, y cómo un propietario automático reduce riesgos.
 
 Una distinción clave: declarar un puntero no equivale a reservar memoria para el objeto apuntado. Además, **liberar** un objeto dinámico y **poner en `nullptr`** la variable puntero son operaciones distintas.
-
-## Preguntas integradoras
-
-1. ¿En qué se diferencian una variable local automática, una variable local `static` y un objeto creado con `new`?
-2. ¿Por qué es correcto devolver un puntero a un entero dinámico, pero no la dirección de una variable local automática para utilizarla después?
-3. ¿Cuándo corresponde `delete[]` en lugar de `delete`?
-4. ¿Por qué asignar `nullptr` no arregla una fuga de memoria que ya se produjo?
-5. ¿Qué problema evita `std::unique_ptr` al relacionar la liberación de un recurso con el tiempo de vida de un objeto?
 
 ## Referencia
 
